@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://dacuy0v81fpqg"]
+
+[ext_resource type="Script" uid="uid://c527o40ts5o2" path="res://scenes/player.gd" id="1_o5qli"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_cbl1m"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_cbl1m"]
+size = Vector2(40, 40)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o5qli"]
+shading_mode = 0
+albedo_color = Color(0, 0.67058825, 0.40784314, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_m0aaf"]
+size = Vector3(40, 1, 40)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cbl1m"]
+size = Vector3(8, 0.1, 40)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m0aaf"]
+albedo_color = Color(0.33511636, 0.3351162, 0.33511636, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_m0aaf"]
+
+[node name="Main" type="Node3D" unique_id=248845656]
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=1406024658]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+script = ExtResource("1_o5qli")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=1267709648]
+shape = SubResource("CapsuleShape3D_cbl1m")
+
+[node name="Head" type="Node3D" parent="Player" unique_id=962528385]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Player" unique_id=1036392414]
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=1838842218]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=1290671732]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("PlaneMesh_cbl1m")
+surface_material_override/0 = SubResource("StandardMaterial3D_o5qli")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=760050598]
+shape = SubResource("BoxShape3D_m0aaf")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1139549966]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45, -30, 0)
+
+[node name="Road" type="MeshInstance3D" parent="." unique_id=1366080944]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -10)
+mesh = SubResource("BoxMesh_cbl1m")
+surface_material_override/0 = SubResource("StandardMaterial3D_m0aaf")
+
+[node name="RoadLine" type="MeshInstance3D" parent="." unique_id=406927907]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, -10)
+mesh = SubResource("BoxMesh_m0aaf")
